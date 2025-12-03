@@ -1,23 +1,38 @@
 <?php 
 session_start();
-    if($_COOKIE['nom']){
-        $_SESSION["nom"]=$_COOKIE["nom"];
-    }
-    if(empty($_SESSION["nom"])){
-        header("location:page1.php");
-        exit;
-    }
-    require("connDB.php");
 
-    $stn = $dbn->prepare("SELECT * FROM trading");
-    $stn->execute();
+require("connDB.php");
+if (!empty($_COOKIE["user_id"]) && empty($_SESSION["user_email"])) {
+    $_SESSION["user_id"] = $_COOKIE["user_id"];
+}
 
-    $x = $stn->fetchAll(PDO::FETCH_OBJ);
 
-    if (empty($x)) {
-        header("Location: page1.php");
-        exit;
-    }
+if (empty($_SESSION['user_id'])) {
+    header("Location: page1.php");
+    exit;
+}
+
+
+// $stn = $dbn->prepare("SELECT id FROM users WHERE email = ?");
+// $stn->execute([$_SESSION["user_email"]]);
+// $id = $stn->fetch(PDO::FETCH_OBJ);
+
+// if (!$id) {
+//     header("Location: page1.php");
+//     exit;
+// }
+
+
+$stn = $dbn->prepare("SELECT * FROM trading WHERE id_user = ?");
+$stn->execute([$_SESSION["user_id"]]);
+$x = $stn->fetchAll(PDO::FETCH_OBJ);
+
+
+if (!$x || count($x) === 0) {
+    header("Location: page1.php?error=no_data");
+    exit;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -38,11 +53,12 @@ session_start();
                 <span>➕</span> Add Trade
             </button>
 
-            <!-- <a  class="btn btn-success" id="ajouter">
-                <span>➕</span> Add Trade
-            </a> -->
             <button id="chart" class="btn btn-secondary">
                 <span>📊</span> Chart
+            </button>
+            
+            <button id="dec" class="btn btn-secondary">
+                <span>🚪</span> Dec
             </button>
         </div>
     </nav>
@@ -83,6 +99,7 @@ session_start();
                         <th>Exit Price</th>
                         <th>Profit/Loss %</th>
                         <th>Lot Size</th>
+                        <th>Pip</th>
                         <th>Session</th>
                         <th>Actions</th>
                     </tr>
@@ -94,8 +111,7 @@ session_start();
         </div>
     </div>
 
-    <script src="js/script.js">
-     
-    </script>
+    <script src="js/script.js"></script>
+
 </body>
 </html>

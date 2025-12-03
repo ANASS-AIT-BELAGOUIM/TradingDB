@@ -1,6 +1,6 @@
 <?php
 session_start();
-    if(empty($_SESSION["nom"])){
+    if(empty($_SESSION["user_id"])){
         header("location:page1.php");
         exit;
     }

@@ -21,7 +21,7 @@ xmr.onload = function(){
             var tr = document.createElement("tr")
             var date_j = new Date(element.date_trading)
             var jour = date_j.getDay()
-            var prons = ((element.prix_B-element.prix_A)/100).toFixed(2)
+            var prons = (((element.prix_B-element.prix_A)/element.prix_A)*100).toFixed(2)
             var jour_tr = ""
             switch(jour){
                 case 0:
@@ -60,6 +60,14 @@ xmr.onload = function(){
                 var pr = "loss"
                 loss+=1
             }
+            if(element.pip>0){
+                pip = "profit"
+            }else{
+                pip = "loss"
+            }
+
+           console.log(element.id_trading)
+            
             tr.innerHTML = `
                 <td>${jour_tr}</td>
                 <td>${element.date_trading}</td>
@@ -68,12 +76,13 @@ xmr.onload = function(){
                 <td>${element.prix_B}</td>
                 <td><spam class="${pr}">${prons}%</spam></td>
                 <td>${element.lot}</td>
+                <td><spam class="${pip}">${element.pip}</spam></td>
                 <td><span class="session-badge">${element.nom_session}</span></td>
                 <td>
-                    <a href = "modifier.php?id=${element.id_trading}">
-                        <button class="btn btn-view btn-sm">✏️</button>
+                    <a href = "modifier.php?id=${element.id_trading}" style="text-decoration: none;">
+                        <button class="btn btn-view btn-sm" s>✏️</button>
                     </a>
-                    <button onclick ="supprimer(${element.id_trading})" class="btn btn-delete btn-sm">🗑️</button>
+                    <button onclick ="supprimer(${element.id_trading})" class="btn btn-delete btn-sm" ">🗑️</button>
                 </td>
             `   
             if(prons>0){
@@ -82,13 +91,19 @@ xmr.onload = function(){
             else{
                 tr.className = "red"
             }
-            parent.append(tr)
+            parent.prepend(tr)
             total_tr+=1
             prix = element.prix_B
             
             N++
         });
-    }
+    
+    }else if (data.success === false) {
+    alert(data.message)
+    window.location.href = "page1.php"
+    return
+}
+
     document.getElementById("totalTrades").innerHTML = total_tr 
     document.getElementById("profitableTrades").innerHTML = profit
     document.getElementById("losingTrades").innerHTML = loss
@@ -103,19 +118,41 @@ xmr.send()
 function supprimer(id){
     let reponse = confirm("Are you sure you want to delete this?");
 
-if (reponse) {
-    window.location.href = `Delete.php?id=${id}`
-}
+    if (reponse) {
+        window.location.href = `Delete.php?id=${id}`
+    }
 }
 document.getElementById("chart").onclick = function () {
-    const jour_str = jour_b.join(",")         
-    const trading_str = tr_trading.join(",")
-    window.location.href = `mibyan.php?jour_b=${encodeURIComponent(jour_str)}&tr_trading=${encodeURIComponent(trading_str)}`
+    fetch("storeData.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            jour_b: jour_b,
+            tr_trading: tr_trading
+        })
+    })
+    .then(response => {
+        if (response.ok) {
+            window.location.href = "mibyan.php";
+        } else {
+            alert("Failed to store data.");
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error)
+    })
 }
+
+
 const btnAjouter = document.getElementById("ajouter")
 if (btnAjouter) {
     btnAjouter.onclick = function(){
         window.location.href = `Ajouter.php?prix=${encodeURIComponent(prix)}`
     }
 }
+document.getElementById("dec").addEventListener("click",()=> {
+    window.location.href = "deconnection.php"
+})
 

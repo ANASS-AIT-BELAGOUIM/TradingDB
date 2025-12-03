@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (empty($_SESSION["nom"])) {
+if (empty($_SESSION["user_id"])) {
     header("location:page1.php");
     exit;
 }
@@ -16,16 +16,19 @@ if (
     isset($_POST['prix_B']) &&
     isset($_POST['Lot']) &&
     isset($_POST['session']) &&
-    isset($_POST['date'])
+    isset($_POST['date'])&&
+    isset($_POST["pip"])
 ) {
-    $stn = $dbn->prepare("INSERT INTO trading(nom_trading, prix_A, prix_B, lot, id_session, date_trading) VALUES (?, ?, ?, ?, ?, ?)");
+    $stn = $dbn->prepare("INSERT INTO trading(nom_trading, prix_A, prix_B, lot, id_session, date_trading,pip,id_user) VALUES (?, ?, ?, ?, ?, ?,?,?)");
     $stn->execute([
         $_POST["nom"],
         $_POST["prix_A"],
         $_POST["prix_B"],
         $_POST["Lot"],
         $_POST["session"],
-        $_POST["date"]
+        $_POST["date"],
+        $_POST["pip"],
+        $_SESSION["user_id"]
     ]);
     header("location:index.php");
     exit;
@@ -72,7 +75,12 @@ if (
                 <label for="Lot">Lot Size</label>
                 <input type="number" name="Lot" id="Lot" step="0.01" min="0" required placeholder="0.01">
             </div>
-            
+            <div class="form-group">
+                <label for="pip">Pip</label>
+                <div class="pip-input">
+                    <input type="number" name="pip" id="pip" step="0.01" required placeholder="0.00">
+                </div>
+            </div>
             <div class="form-group">
                 <label for="session">Trading Session</label>
                 <select name="session" id="session" required>

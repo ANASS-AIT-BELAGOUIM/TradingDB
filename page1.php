@@ -4,13 +4,18 @@
     $stn = $dbn->prepare("select * from session_trading");
     $stn->execute();
     $session = $stn->fetchAll(PDO::FETCH_OBJ);
+    if(empty($_SESSION["user_email"])){
+        header("location:login.php");
+        exit;
+    }
 
-    if(isset($_POST['nom']) and isset($_POST['prix_A']) and isset($_POST['prix_B']) and isset($_POST['Lot']) and isset($_POST['session'])){
-            $_SESSION["nom"] = "nom";
-            setcookie("nom","nom",time() + (86400 * 30), "/");
-            $stn = $dbn->prepare("insert into trading(nom_trading,prix_A,prix_B,lot,id_session,date_trading) value (?,?,?,?,?,?)");
-            $stn->execute([$_POST["nom"],$_POST["prix_A"],$_POST["prix_B"],$_POST["Lot"],$_POST['session'],date("y-m-d")]);
-            header("location:index.php");
+    if(isset($_POST['nom']) and isset($_POST['prix_A']) and isset($_POST['prix_B']) and isset($_POST['Lot']) and isset($_POST['session'])and isset($_POST['pip'])){
+        // $_SESSION["user_id"] = $_SESSION['user_id'];
+        $id = $stn->fetch(PDO::FETCH_OBJ);
+        setcookie("user_id", $_SESSION['user_id'],time() + (86400 * 30), "/");
+        $stn = $dbn->prepare("insert into trading(nom_trading,prix_A,prix_B,lot,id_session,date_trading,pip,id_user) value (?,?,?,?,?,?,?,?)");
+        $stn->execute([$_POST["nom"],$_POST["prix_A"],$_POST["prix_B"],$_POST["Lot"],$_POST['session'],date("y-m-d"),$_POST['pip'],$_SESSION["user_id"]]);
+        header("location:index.php");
     }
 ?>
 <!DOCTYPE html>
@@ -61,7 +66,13 @@
                     <input type="number" name="Lot" id="Lot" step="0.01" min="0" required placeholder="0.01">
                 </div>
             </div>
-            
+            <div class="form-group">
+                <label for="pip">Pip</label>
+                <div class="pip-input">
+                    <input type="number" name="pip" id="pip" step="0.01" required placeholder="0.00">
+                </div>
+            </div>
+
             <div class="form-group">
                 <label for="session">Trading Session</label>
                 <select name="session" id="session" required>
