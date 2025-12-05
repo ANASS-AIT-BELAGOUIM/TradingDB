@@ -1,14 +1,43 @@
+/* ========== RESET ========== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* ========== THEME VARIABLES ========== */
+:root {
+    --bg-main: #050816;
+    --card-bg: #0b1020;
+    --card-soft: #111827;
+
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+
+    --primary: #3b82f6;
+    --primary-soft: rgba(59, 130, 246, 0.25);
+    --accent: #f59e0b;
+    --accent-strong: #ea580c;
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow-soft: 0 22px 50px rgba(15, 23, 42, 0.9);
+    --transition-fast: 0.2s ease-out;
+    --transition-med: 0.3s ease-out;
+}
+
+/* ========== BODY ========== */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.28), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.12), transparent 55%),
+        var(--bg-main);
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -16,107 +45,131 @@ body {
     padding: 20px;
 }
 
-
+/* ========== CARD ========== */
 .container {
     max-width: 500px;
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(15px);
-    border-radius: 20px;
-    padding: 3rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.3), rgba(15, 23, 42, 0.98));
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2.4rem;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    position: relative;
+    overflow: hidden;
 }
 
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -15%;
+    width: 130%;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1, #22c55e, #f59e0b);
+}
 
+/* ========== HEADER ========== */
 .form-header {
     text-align: center;
     margin-bottom: 2rem;
 }
 
 .form-title {
-    font-size: 2rem;
-    background: linear-gradient(45deg, #667eea, #764ba2);
+    font-size: 1.8rem;
+    background: linear-gradient(120deg, #e5e7eb, #60a5fa);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
 }
 
 .form-subtitle {
-    color: #666;
-    font-size: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
 .edit-badge {
     display: inline-block;
-    background: linear-gradient(45deg, #f39c12, #e67e22);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 15px;
-    font-size: 0.8rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #f9fafb;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.75rem;
     font-weight: 600;
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.08em;
 }
 
-
+/* ========== FORM LAYOUT ========== */
 .trading-form {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.3rem;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
+    animation: fadeInUp 0.6s ease-out;
 }
+
+.form-group:nth-child(1) { animation-delay: 0.08s; }
+.form-group:nth-child(2) { animation-delay: 0.16s; }
+.form-group:nth-child(3) { animation-delay: 0.24s; }
+.form-group:nth-child(4) { animation-delay: 0.32s; }
+.form-group:nth-child(5) { animation-delay: 0.40s; }
+.action-buttons { animation-delay: 0.48s; }
 
 .form-group label {
     font-weight: 600;
-    color: #333;
-    font-size: 0.9rem;
+    color: var(--text-main);
+    font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.08em;
 }
 
+/* ========== INPUTS & SELECT ========== */
 .form-group input,
 .form-group select {
-    padding: 15px;
-    border: 2px solid #e1e5e9;
-    border-radius: 12px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-    background: rgba(255, 255, 255, 0.9);
+    padding: 13px 15px;
+    border: 1px solid rgba(55, 65, 81, 0.95);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+    background: rgba(15, 23, 42, 0.98);
     font-family: inherit;
+    color: var(--text-main);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
 }
 
 .form-group input:focus,
 .form-group select:focus {
     outline: none;
-    border-color: #764ba2;
-    box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.1);
-    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
+    background: #020617;
+    transform: translateY(-1px);
 }
 
 .form-group input:hover,
 .form-group select:hover {
-    border-color: #667eea;
+    border-color: rgba(59, 130, 246, 0.75);
 }
 
-
+/* hidden input */
 input[type="hidden"] {
     display: none;
 }
 
-
-input[type="number"] {
-    position: relative;
-}
-
+/* number input normalization */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -127,60 +180,63 @@ input[type="number"] {
     -moz-appearance: textfield;
 }
 
-
+/* ========== SELECT STYLE ========== */
 select {
     cursor: pointer;
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23764ba2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f93ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 12px center;
-    background-size: 20px;
-    padding-right: 45px;
+    background-size: 18px;
+    padding-right: 42px;
+    color: var(--text-main);
 }
 
-
+/* ========== SUBMIT BUTTON ========== */
 .btn-submit {
-    padding: 15px 30px;
-    background: linear-gradient(45deg, #f39c12, #e67e22);
-    color: white;
+    padding: 13px 26px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #f9fafb;
     border: none;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 650;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.08em;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transition-fast);
     position: relative;
     overflow: hidden;
-    margin-top: 1rem;
+    margin-top: 0.8rem;
+    flex: 2;
 }
 
 .btn-submit::before {
     content: '';
     position: absolute;
     top: 0;
-    left: -100%;
-    width: 100%;
+    left: -120%;
+    width: 120%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    transition: left 0.55s ease;
 }
 
 .btn-submit:hover::before {
-    left: 100%;
+    left: 120%;
 }
 
 .btn-submit:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(234, 88, 12, 0.55);
 }
 
 .btn-submit:active {
-    transform: translateY(-1px);
+    transform: translateY(0);
+    box-shadow: none;
 }
 
-
+/* ========== PRICE & LOT DECORATION ========== */
 .price-input {
     position: relative;
 }
@@ -191,11 +247,11 @@ select {
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #764ba2;
+    color: #60a5fa;
     font-weight: 600;
     pointer-events: none;
+    font-size: 0.85rem;
 }
-
 
 .lot-input {
     position: relative;
@@ -207,90 +263,66 @@ select {
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #764ba2;
+    color: #60a5fa;
     font-weight: 600;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     pointer-events: none;
 }
 
-
+/* ========== VALIDATION VISUALS (OPTIONAL) ========== */
 .form-group input:invalid {
-    border-color: #e74c3c;
+    border-color: rgba(239, 68, 68, 0.85);
 }
 
 .form-group input:valid {
-    border-color: #27ae60;
+    border-color: rgba(34, 197, 94, 0.7);
 }
 
-
+/* modified state */
 .form-group input[data-modified="true"] {
-    border-color: #f39c12;
-    background: rgba(243, 156, 18, 0.05);
+    border-color: var(--accent);
+    background: rgba(245, 158, 11, 0.06);
 }
 
-
+/* ========== ACTION BUTTONS (submit + cancel) ========== */
 .action-buttons {
     display: flex;
-    gap: 1rem;
+    gap: 0.9rem;
     margin-top: 1rem;
+    animation: fadeInUp 0.6s ease-out;
 }
 
 .btn-cancel {
-    padding: 15px 30px;
+    padding: 13px 26px;
     background: transparent;
-    color: #666;
-    border: 2px solid #ddd;
-    border-radius: 12px;
-    font-size: 1.1rem;
+    color: var(--text-muted);
+    border: 1px solid rgba(75, 85, 99, 0.9);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.08em;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transition-fast);
     flex: 1;
 }
 
 .btn-cancel:hover {
-    background: #f8f9fa;
-    border-color: #999;
-    transform: translateY(-2px);
+    background: rgba(15, 23, 42, 0.96);
+    border-color: rgba(148, 163, 184, 0.95);
+    transform: translateY(-1px);
 }
 
-.btn-submit {
-    flex: 2;
-}
-
-
-@media (max-width: 600px) {
-    .container {
-        padding: 2rem;
-        margin: 10px;
-    }
-    
-    .form-title {
-        font-size: 1.5rem;
-    }
-    
-    .form-group input,
-    .form-group select {
-        padding: 12px;
-    }
-    
-    .action-buttons {
-        flex-direction: column;
-    }
-}
-
-
+/* ========== LOADING SPINNER ========== */
 .loading {
-    width: 20px;
-    height: 20px;
-    border: 2px solid #ffffff;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(249, 250, 251, 0.55);
     border-top: 2px solid transparent;
     border-radius: 50%;
     animation: spin 1s linear infinite;
     display: inline-block;
-    margin-right: 10px;
+    margin-right: 8px;
 }
 
 @keyframes spin {
@@ -298,22 +330,11 @@ select {
     100% { transform: rotate(360deg); }
 }
 
-
-.form-group {
-    animation: fadeInUp 0.6s ease-out;
-}
-
-.form-group:nth-child(1) { animation-delay: 0.1s; }
-.form-group:nth-child(2) { animation-delay: 0.2s; }
-.form-group:nth-child(3) { animation-delay: 0.3s; }
-.form-group:nth-child(4) { animation-delay: 0.4s; }
-.form-group:nth-child(5) { animation-delay: 0.5s; }
-.action-buttons { animation-delay: 0.6s; }
-
+/* ========== ANIMATIONS ========== */
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(18px);
     }
     to {
         opacity: 1;
@@ -321,7 +342,7 @@ select {
     }
 }
 
-
+/* ========== STATUS INDICATOR ========== */
 .status-indicator {
     display: inline-block;
     width: 8px;
@@ -331,12 +352,39 @@ select {
 }
 
 .status-modified {
-    background: #f39c12;
-    animation: pulse 2s infinite;
+    background: var(--accent);
+    animation: pulse 1.8s infinite;
 }
 
 @keyframes pulse {
-    0% { opacity: 1; }
-    50% { opacity: 0.5; }
-    100% { opacity: 1; }
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+    .container {
+        padding: 2rem 1.7rem;
+        margin: 10px;
+        border-radius: 16px;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 11px 12px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        width: 100%;
+    }
 }

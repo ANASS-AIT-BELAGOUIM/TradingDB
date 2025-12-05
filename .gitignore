@@ -1,3 +1,5 @@
 google-callback.php
 connDb.php
+config_local.php
+replace.txt
 .env

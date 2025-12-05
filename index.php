@@ -43,8 +43,8 @@ if (!$x || count($x) === 0) {
     <title>Document</title>
     <link rel="stylesheet" href="css/style_index.css">
 </head>
-<body>
-    <nav id="nav">
+<body style="padding: 10px;">
+    <nav style="border-radius: 10px;" id="nav">
         <div class="nav-left">
             <div class="nav-title">Trading Dashboard</div>
         </div>

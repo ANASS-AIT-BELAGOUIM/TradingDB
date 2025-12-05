@@ -19,44 +19,17 @@ $startIndex = max(0, $total - $view);
   <title>Graphique Trading</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
-  <style>
-    body {
-      background-color: #121212;
-      color: white;
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 20px;
-    }
-    .chart-container {
-      width: 100%;
-      height: 90vh;
-    }
-    .controls {
-      margin: 15px 0;
-      display: flex;
-      gap: 10px;
-    }
-    button {
-      background: #333;
-      color: white;
-      border: none;
-      padding: 8px 15px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #555;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style_chart.css">
 </head>
 <body>
 
-  <a href="index.php"><button>Accueil</button></a>
+  
   <div class="controls">
     <button id="zoomIn">Zoom +</button>
     <button id="zoomOut">Zoom -</button>
     <button id="resetZoom">Réinitialiser</button>
   </div>
+  <a href="index.php"><button>Accueil</button></a>
 
   <div class="chart-container">
     <canvas id="tradingChart"></canvas>

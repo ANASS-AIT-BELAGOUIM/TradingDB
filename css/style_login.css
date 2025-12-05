@@ -1,75 +1,110 @@
+/* ========== RESET ========== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* ========== THEME ========== */
+:root {
+    --bg-main: #050816;
+    --card-bg: #0b1020;
+    --card-soft: #111827;
+
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+
+    --primary: #3b82f6;
+    --primary-soft: rgba(59, 130, 246, 0.18);
+    --danger: #ef4444;
+    --success: #22c55e;
+
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow-soft: 0 22px 50px rgba(15, 23, 42, 0.85);
+    --transition-fast: 0.2s ease-out;
+    --transition-med: 0.3s ease-out;
+}
+
+/* ========== BODY ========== */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.28), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.12), transparent 55%),
+        var(--bg-main);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 24px;
 }
 
+/* ========== CARD CONTAINER ========== */
 .container {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    padding: 40px;
+    background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.98));
+    backdrop-filter: blur(18px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 32px 30px 30px;
     width: 100%;
-    max-width: 450px;
+    max-width: 440px;
     position: relative;
     overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.32);
 }
 
 .container::before {
     content: '';
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    left: -20%;
+    width: 140%;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1, #22c55e);
 }
 
+/* ========== FORM TOGGLE (Login / Register) ========== */
 .form-toggle {
     display: flex;
-    margin-bottom: 30px;
-    background: #f8f9fa;
-    border-radius: 12px;
+    margin-bottom: 24px;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 999px;
     padding: 4px;
+    border: 1px solid rgba(55, 65, 81, 0.9);
 }
 
 .toggle-btn {
     flex: 1;
-    padding: 12px;
+    padding: 10px 12px;
     text-align: center;
     border: none;
     background: transparent;
-    border-radius: 8px;
+    border-radius: 999px;
     cursor: pointer;
     font-weight: 600;
-    transition: all 0.3s ease;
-    color: #6c757d;
+    font-size: 0.85rem;
+    transition: all var(--transition-med);
+    color: var(--text-muted);
 }
 
 .toggle-btn.active {
-    background: white;
-    color: #667eea;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: rgba(15, 23, 42, 1);
+    color: #e5e7eb;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--primary-soft);
 }
 
+/* ========== FORM WRAPPER ========== */
 .form-container {
     position: relative;
+    min-height: 230px;
 }
 
 .form {
     display: none;
-    animation: fadeIn 0.3s ease;
+    animation: fadeIn 0.35s ease-out;
 }
 
 .form.active {
@@ -77,86 +112,108 @@ body {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* ========== TITLE ========== */
 h2 {
-    color: #333;
-    margin-bottom: 25px;
+    color: #f9fafb;
+    margin-bottom: 16px;
     text-align: center;
     font-weight: 700;
-    font-size: 24px;
+    font-size: 22px;
+    letter-spacing: 0.04em;
 }
 
+/* ========== INPUTS ========== */
 .input-group {
     position: relative;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
-input[type="text"], input[type="password"], input[type="email"] {
+input[type="text"],
+input[type="password"],
+input[type="email"] {
     width: 100%;
-    padding: 15px 20px;
-    border: 2px solid #e9ecef;
+    padding: 13px 16px;
+    border: 1px solid rgba(55, 65, 81, 0.9);
     border-radius: 12px;
-    font-size: 16px;
-    transition: all 0.3s ease;
-    background: #f8f9fa;
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+    background: rgba(15, 23, 42, 0.95);
+    color: var(--text-main);
 }
 
-input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus {
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
     outline: none;
-    border-color: #667eea;
-    background: white;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: var(--primary);
+    background: #020617;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
 }
 
+/* ========== CHECKBOX ========== */
 .checkbox-group {
     display: flex;
     align-items: center;
-    margin: 20px 0;
+    margin: 18px 0 14px;
     gap: 10px;
 }
 
 input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #667eea;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
 }
 
 label {
-    color: #6c757d;
-    font-size: 14px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
     cursor: pointer;
 }
 
+/* ========== BUTTONS ========== */
 .btn {
     width: 100%;
-    padding: 15px;
+    padding: 13px;
     border: none;
     border-radius: 12px;
-    font-size: 16px;
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
-    margin-bottom: 15px;
+    transition: all var(--transition-fast);
+    margin-bottom: 12px;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #f9fafb;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 16px 34px rgba(37, 99, 235, 0.65);
 }
 
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ========== DIVIDER ========== */
 .divider {
     text-align: center;
-    margin: 25px 0;
+    margin: 18px 0;
     position: relative;
-    color: #6c757d;
+    color: var(--text-muted);
+    font-size: 0.8rem;
 }
 
 .divider::before {
@@ -166,64 +223,76 @@ label {
     left: 0;
     right: 0;
     height: 1px;
-    background: #e9ecef;
+    background: rgba(55, 65, 81, 0.9);
 }
 
 .divider span {
-    background: white;
-    padding: 0 15px;
+    background: rgba(15, 23, 42, 0.98);
+    padding: 0 10px;
     position: relative;
+    border-radius: 999px;
+    border: 1px solid rgba(31, 41, 55, 0.9);
 }
 
+/* ========== GOOGLE BUTTON ========== */
 .google-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 12px;
-    border: 2px solid #e9ecef;
+    padding: 11px;
+    border: 1px solid rgba(55, 65, 81, 0.9);
     border-radius: 12px;
-    background: white;
-    color: #333;
+    background: rgba(15, 23, 42, 0.98);
+    color: #e5e7eb;
     text-decoration: none;
     font-weight: 600;
-    transition: all 0.3s ease;
-    margin-bottom: 20px;
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+    margin-bottom: 12px;
 }
 
 .google-btn:hover {
-    border-color: #667eea;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.9);
     transform: translateY(-1px);
+    background: #020617;
 }
 
 .google-btn img {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     margin-right: 10px;
 }
 
-@media (max-width: 480px) {
-    .container {
-    padding: 30px 20px;
-    margin: 10px;
-    }
-    
-    h2 {
-    font-size: 20px;
-    }
-}
-
+/* ========== MESSAGES ========== */
 .error-message {
-    color: #dc3545;
-    font-size: 14px;
+    color: var(--danger);
+    font-size: 0.78rem;
     margin-top: 5px;
     display: none;
 }
 
 .success-message {
-    color: #28a745;
-    font-size: 14px;
+    color: var(--success);
+    font-size: 0.78rem;
     margin-top: 5px;
     display: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .container {
+        padding: 26px 20px 22px;
+        margin: 0;
+        border-radius: 16px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
 }
