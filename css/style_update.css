@@ -7,23 +7,23 @@
 
 /* ========== THEME VARIABLES ========== */
 :root {
-    --bg-main: #050816;
-    --card-bg: #0b1020;
-    --card-soft: #111827;
+    --bg-main: #f3f4f6;
+    --card-bg: #ffffff;
+    --card-soft: #f9fafb;
 
-    --text-main: #e5e7eb;
-    --text-muted: #9ca3af;
+    --text-main: #111827;
+    --text-muted: #6b7280;
 
-    --primary: #3b82f6;
-    --primary-soft: rgba(59, 130, 246, 0.25);
+    --primary: #2563eb;
+    --primary-soft: rgba(37, 99, 235, 0.18);
     --accent: #f59e0b;
     --accent-strong: #ea580c;
-    --success: #22c55e;
-    --danger: #ef4444;
+    --success: #16a34a;
+    --danger: #dc2626;
 
     --radius-lg: 20px;
     --radius-md: 12px;
-    --shadow-soft: 0 22px 50px rgba(15, 23, 42, 0.9);
+    --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.10);
     --transition-fast: 0.2s ease-out;
     --transition-med: 0.3s ease-out;
 }
@@ -34,9 +34,9 @@ body {
     line-height: 1.6;
     color: var(--text-main);
     background:
-        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.28), transparent 55%),
-        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
-        radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.12), transparent 55%),
+        radial-gradient(circle at 0% 0%, rgba(191, 219, 254, 0.95), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(219, 234, 254, 0.75), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(187, 247, 208, 0.8), transparent 55%),
         var(--bg-main);
     min-height: 100vh;
     display: flex;
@@ -49,12 +49,12 @@ body {
 .container {
     max-width: 500px;
     width: 100%;
-    background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.3), rgba(15, 23, 42, 0.98));
-    backdrop-filter: blur(20px);
+    background: radial-gradient(circle at 0 0, rgba(191, 219, 254, 0.9), #ffffff);
+    backdrop-filter: blur(16px);
     border-radius: var(--radius-lg);
     padding: 2.5rem 2.4rem;
     box-shadow: var(--shadow-soft);
-    border: 1px solid rgba(148, 163, 184, 0.3);
+    border: 1px solid rgba(209, 213, 219, 0.9);
     position: relative;
     overflow: hidden;
 }
@@ -66,7 +66,7 @@ body {
     left: -15%;
     width: 130%;
     height: 3px;
-    background: linear-gradient(90deg, #3b82f6, #6366f1, #22c55e, #f59e0b);
+    background: linear-gradient(90deg, #2563eb, #6366f1, #22c55e, #f59e0b);
 }
 
 /* ========== HEADER ========== */
@@ -77,7 +77,7 @@ body {
 
 .form-title {
     font-size: 1.8rem;
-    background: linear-gradient(120deg, #e5e7eb, #60a5fa);
+    background: linear-gradient(120deg, #0f172a, #2563eb);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -137,11 +137,11 @@ body {
 .form-group input,
 .form-group select {
     padding: 13px 15px;
-    border: 1px solid rgba(55, 65, 81, 0.95);
+    border: 1px solid #d1d5db;
     border-radius: var(--radius-md);
     font-size: 0.9rem;
     transition: all var(--transition-fast);
-    background: rgba(15, 23, 42, 0.98);
+    background: #ffffff;
     font-family: inherit;
     color: var(--text-main);
 }
@@ -154,14 +154,14 @@ body {
 .form-group select:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
-    background: #020617;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+    background: #ffffff;
     transform: translateY(-1px);
 }
 
 .form-group input:hover,
 .form-group select:hover {
-    border-color: rgba(59, 130, 246, 0.75);
+    border-color: rgba(37, 99, 235, 0.7);
 }
 
 /* hidden input */
@@ -184,7 +184,7 @@ input[type="number"] {
 select {
     cursor: pointer;
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f93ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 18px;
@@ -218,7 +218,7 @@ select {
     left: -120%;
     width: 120%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
     transition: left 0.55s ease;
 }
 
@@ -228,7 +228,7 @@ select {
 
 .btn-submit:hover {
     transform: translateY(-1px);
-    box-shadow: 0 14px 32px rgba(234, 88, 12, 0.55);
+    box-shadow: 0 14px 32px rgba(234, 88, 12, 0.35);
 }
 
 .btn-submit:active {
@@ -247,7 +247,7 @@ select {
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #60a5fa;
+    color: var(--primary);
     font-weight: 600;
     pointer-events: none;
     font-size: 0.85rem;
@@ -263,7 +263,7 @@ select {
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #60a5fa;
+    color: var(--primary);
     font-weight: 600;
     font-size: 0.75rem;
     pointer-events: none;
@@ -271,17 +271,17 @@ select {
 
 /* ========== VALIDATION VISUALS (OPTIONAL) ========== */
 .form-group input:invalid {
-    border-color: rgba(239, 68, 68, 0.85);
+    border-color: rgba(220, 38, 38, 0.75);
 }
 
 .form-group input:valid {
-    border-color: rgba(34, 197, 94, 0.7);
+    border-color: rgba(22, 163, 74, 0.75);
 }
 
 /* modified state */
 .form-group input[data-modified="true"] {
     border-color: var(--accent);
-    background: rgba(245, 158, 11, 0.06);
+    background: rgba(245, 158, 11, 0.08);
 }
 
 /* ========== ACTION BUTTONS (submit + cancel) ========== */
@@ -294,9 +294,9 @@ select {
 
 .btn-cancel {
     padding: 13px 26px;
-    background: transparent;
+    background: #ffffff;
     color: var(--text-muted);
-    border: 1px solid rgba(75, 85, 99, 0.9);
+    border: 1px solid #d1d5db;
     border-radius: var(--radius-md);
     font-size: 0.95rem;
     font-weight: 600;
@@ -308,8 +308,8 @@ select {
 }
 
 .btn-cancel:hover {
-    background: rgba(15, 23, 42, 0.96);
-    border-color: rgba(148, 163, 184, 0.95);
+    background: #eef2ff;
+    border-color: rgba(37, 99, 235, 0.7);
     transform: translateY(-1px);
 }
 
@@ -317,8 +317,8 @@ select {
 .loading {
     width: 18px;
     height: 18px;
-    border: 2px solid rgba(249, 250, 251, 0.55);
-    border-top: 2px solid transparent;
+    border: 2px solid rgba(148, 163, 184, 0.7);
+    border-top: 2px solid var(--accent-strong);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     display: inline-block;
